@@ -21,6 +21,8 @@ interface Props {
   path: string;
   /** שם קצר לפירורי הלחם */
   crumbTitle: string;
+  /** עמוד אב בפירורי הלחם (לעמודי בן), למשל { title: "עבירות המתה", href: "/homicide-offenses/" } */
+  parent?: { title: string; href: string };
   heroTitle: string;
   heroSubtitle?: string;
   faq?: QA[];
@@ -28,10 +30,10 @@ interface Props {
   ctaText?: string;
 }
 
-const { title, description, path, crumbTitle, heroTitle, heroSubtitle, faq, ctaTitle, ctaText } =
+const { title, description, path, crumbTitle, parent, heroTitle, heroSubtitle, faq, ctaTitle, ctaText } =
   Astro.props;
 
-const crumbs = [{ title: crumbTitle, href: path }];
+const crumbs = [...(parent ? [parent] : []), { title: crumbTitle, href: path }];
 ---
 
 <Base title={title} description={description} path={path} breadcrumbs={crumbs}>

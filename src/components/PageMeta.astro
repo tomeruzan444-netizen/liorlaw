@@ -1,0 +1,35 @@
+---
+/**
+ * שורת חתימה לעמודים חדשים (CONTENT-GUIDE, כללים לעמודים חדשים סעיף 5):
+ * "נכתב ונבדק ע״י עו״ד ליאור עייש", תאריך עדכון אמיתי (מ-lastmod.ts) והבהרה.
+ */
+import { LASTMOD } from "../config/lastmod";
+
+interface Props {
+  /** נתיב העמוד, למשל "/reckless-homicide/" */
+  path: string;
+}
+
+const { path } = Astro.props;
+const iso = LASTMOD[path];
+const display = iso ? iso.split("-").reverse().join(".") : "";
+---
+
+<p class="page-meta">
+  <span>נכתב ונבדק ע״י עו״ד ליאור עייש</span>
+  {iso && <span>עודכן: <time datetime={iso}>{display}</time></span>}
+  <span>אין באמור ייעוץ משפטי</span>
+</p>
+
+<style>
+  .page-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.6rem;
+  }
+</style>

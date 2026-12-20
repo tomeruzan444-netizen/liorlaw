@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/crime-victims", "destination": "/criminal-law/", "permanent": true },
+    { "source": "/crime-victims/", "destination": "/criminal-law/", "permanent": true }
+  ]
+}

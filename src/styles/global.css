@@ -415,3 +415,27 @@ main section {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ===== אינפוגרפיקות (SVG בתוך עמודי תוכן) ===== */
+.infographic {
+  margin: 1.8em 0 2em;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.2rem 1rem 0.9rem;
+}
+
+.infographic svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-body);
+}
+
+.infographic figcaption {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin-top: 0.7rem;
+  text-align: center;
+}
